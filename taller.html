@@ -2,10 +2,11 @@
 <html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>0237 · Taller de senyals</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:880px;padding:24px;background:#eff3f5;color:#142f40;font:17px/1.5 system-ui}h1,h2{line-height:1.15;letter-spacing:-.03em}h1{font-size:clamp(32px,6vw,52px);margin:8px 0 30px}section{background:white;border-radius:20px;padding:clamp(16px,4vw,36px);margin-bottom:24px}small,summary{color:#05665e;font-weight:700}small{letter-spacing:.1em}svg{display:block;width:100%;margin:20px 0;background:#112f40;border-radius:14px;color:white;fill:currentColor;font:600 19px system-ui}path,line{stroke:#64ded0;stroke-width:4;fill:none}rect{fill:#285062}label{display:block;font-weight:600;margin:12px 0}input,select{width:100%;accent-color:#08796f}select,button{padding:10px;font:inherit;border:1px solid #79929b;border-radius:8px;background:white;color:inherit}button,summary{cursor:pointer}button{background:#076c65;color:white;margin-top:8px}output{display:block;background:#e1f6f1;padding:16px;border-radius:10px;font-weight:600;margin:14px 0}a{color:#04655e}details{margin-top:16px}
+@font-face{font-family:Anybody;src:url(anybody-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:50% 150%}@font-face{font-family:Atkinson;src:url(atkinson-hyperlegible-next-latin-wght-normal.woff2);font-weight:200 800}
+*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:clamp(18px,4vw,40px);background:#ffcf1a;color:#151238;font:18px/1.55 Atkinson,system-ui}h1,h2{font-family:Anybody,system-ui;font-weight:850;line-height:1.05}h1{font-size:clamp(38px,8vw,80px);font-stretch:110%;margin:0 0 30px}h2{font-size:clamp(25px,4vw,38px);font-stretch:92%;margin:8px 0 14px}section{background:white;border-radius:8px;padding:clamp(18px,4vw,40px);margin-bottom:24px}small{color:#5a5778;font-weight:600;font-size:16px}summary{font-weight:700}svg{display:block;width:100%;margin:22px 0;background:#151238;border-radius:6px;color:white;fill:currentColor;font:600 19px Atkinson,system-ui}path,line{stroke:#74e4cc;stroke-width:4;fill:none}rect{fill:#37336b}label{display:block;font-weight:650;margin:14px 0}input,select{width:100%;accent-color:#151238}select,button{padding:10px 14px;font:inherit;border:2px solid #151238;border-radius:6px;background:white;color:inherit}button,summary{cursor:pointer}button{background:#151238;color:white;margin-top:8px;font-weight:650}button:hover{background:white;color:#151238}:focus-visible{outline:3px solid #2f5bff;outline-offset:2px}output{display:block;background:#ffcf1a;padding:14px 16px;border-radius:6px;font-weight:600;margin:16px 0}a{color:inherit;font-weight:600}details{margin-top:16px}
 </style>
-<header><small>0237 &nbsp; / &nbsp; EE10 &nbsp; · &nbsp; 1r CURS</small><h1>Taller de senyals</h1></header>
-<section><small>01 &nbsp; / &nbsp; RTV · RA2 I RA4</small>
+<header><h1>Taller de senyals</h1></header>
+<section><small>Ràdio i televisió, RA2 i RA4</small>
 <h2>Arriba prou senyal al menjador?</h2>
 <p>Mesurem 52 dBµV a l’entrada de l’amplificador. El guany i les pèrdues s’expressen en dB. Suma el guany al nivell d’entrada i resta les pèrdues del recorregut fins a la presa.</p>
 <svg viewBox="0 0 620 156" role="img" aria-label="Entrada, amplificador, cable coaxial, repartidor i presa. Els valors canvien amb els controls.">
@@ -18,7 +19,7 @@
 <b>Repte.</b> Passa de 20 a 50 m. Quin guany necessites per recuperar els 53 dBµV inicials?
 <details><summary>Comprova el raonament</summary>Els 30 m addicionals introdueixen 6 dB més de pèrdues. Amb 16 dB de guany obtenim 52 + 16 − 10 − 4 − 1 = 53 dBµV. Al taller, anota el nivell i la qualitat abans i després de l’ajust.</details>
 </section>
-<section><small>02 &nbsp; / &nbsp; PARELLS TRENATS · RA3, RA5 I RA6</small>
+<section><small>Parells trenats, RA3, RA5 i RA6</small>
 <h2>Què ens diu el comprovador?</h2>
 <p>Al banc de pràctiques, desconnecta el cable dels equips i de qualsevol alimentació PoE. Simulem un comprovador de continuïtat en un enllaç directe. Cada línia uneix el pin de l’emissor amb el pin que respon a l’altre extrem.</p>
 <label>Mostra<select id="sample"><option>Cable A</option><option>Cable B</option><option>Cable C</option></select></label>
