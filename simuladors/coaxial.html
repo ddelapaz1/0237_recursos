@@ -1,0 +1,31 @@
+<!doctype html><html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quant senyal perd el cable?</title><style>
+*{box-sizing:border-box}body{max-width:820px;margin:auto;padding:clamp(10px,3vw,24px);color:#16334a;background:#f4f7f8;font:16px/1.4 system-ui}header{display:flex;align-items:center;justify-content:space-between;gap:8px}small{font-size:12px;letter-spacing:.08em;font-weight:750;color:#006c62}h1{font-size:clamp(22px,4vw,30px);line-height:1.15;margin:8px 0 12px}p{margin:8px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px 18px;margin:12px 0}label{font-weight:600;font-size:15px}input,select{display:block;width:100%;margin:6px 0;accent-color:#007b72}input{height:23px}select,button{padding:7px;border:1px solid #a2b9c3;border-radius:8px;color:inherit;background:white;font:inherit;cursor:pointer}button{font-size:14px}svg{display:block;width:100%;background:#102e43;border-radius:12px;fill:#fff;font:600 19px system-ui}output{display:block;background:#e1f4ef;border-left:4px solid #067367;padding:10px 13px;border-radius:4px;font-variant-numeric:tabular-nums}summary{cursor:pointer;color:#00675e;font-weight:650}details{margin-top:10px}footer{margin-top:12px;font-size:14px;color:#425b6b}a{padding:12px;display:block;border-radius:9px;background:white;color:#16334a;text-decoration:none;border:1px solid #d5e0e6}a:hover{border-color:teal}a small{display:block;margin-bottom:4px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:10px;margin:18px 0}
+</style><body><header><small>0237 · 1.4.1 · Coaxial</small><button id="reset">Reinicia</button></header><h1>Quant senyal perd el cable?</h1><p><b>Repte.</b> Amb 50 m i un nivell inicial de 65 dBµV, tria el cable que manté almenys 55 dBµV a 800 MHz.</p><svg id="fig" viewBox="0 0 640 230" role="img" aria-label="Quant senyal perd el cable?"></svg><section id="fields"></section><output id="result" aria-live="polite"></output><details id="help"><summary>Pista i raonament</summary><p>Consulta l’atenuació a la freqüència triada. Amb el cable B a 800 MHz, 50 m introdueixen 8,5 dB de pèrdua.</p></details><footer>Valors d’exemple de dos cables ficticis. La freqüència és de laboratori. No s’hi inclouen connectors ni repartidors.</footer><script>(function engine(controls,simulate){
+ const el=id=>document.getElementById(id),mint='#74e4cc',gold='#ffd483',sky='#a9d8ff'
+ const fmt=(n,d=1)=>Number(n.toFixed(d)).toLocaleString('ca-ES',{maximumFractionDigits:d})
+ const tx=(x,y,t,c='white',s=19)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${s}">${t}</text>`
+ const line=(x,y,u,v,c=mint,w=4)=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}"/>`
+ const rect=(x,y,w,h,c='#244b64')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${c}"/>`
+ const dot=(x,y,c=mint,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+ const plot=(points,c=mint)=>`<polyline points="${points.join(' ')}" fill="none" stroke="${c}" stroke-width="4"/>`
+ const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))
+ const blocks=items=>{let w=640/items.length;return items.map(([name,value,c],i)=>{let x=w*(i+.5);return rect(i*w+5,38,w-10,112)+tx(x,78,name,'white',18)+tx(x,119,value,c||mint,21)}).join('')}
+ const bar=(n,label,c=mint)=>rect(25,168,590,12,'#34586c')+rect(25,168,Math.max(0,Math.min(n,1))*590,12,c)+tx(320,210,label,c)
+ const show=(svg,result,done)=>{el('fig').innerHTML=svg;el('result').textContent=(done?'✓ Repte assolit. ':'')+result}
+ el('fields').innerHTML=controls.map(([label,choices,max,start,step,unit],i)=>'<label>'+label+' <span id="v'+i+'"></span>'+(Array.isArray(choices)?'<select id="c'+i+'">'+choices.map((s,k)=>'<option value="'+k+'">'+s+'</option>').join('')+'</select>':'<input id="c'+i+'" type="range" min="'+choices+'" max="'+max+'" step="'+step+'" value="'+start+'">')+'</label>').join('')
+ let state={}
+ const update=()=>simulate(controls.map((a,i)=>{const v=+el('c'+i).value;if(!Array.isArray(a[1]))el('v'+i).textContent='· '+fmt(v,3)+' '+a[5];return v}),{state,tx,line,dot,rect,plot,seq,blocks,bar,show,fmt,mint,gold,sky})
+ el('fields').oninput=el('fields').onchange=e=>{
+   if(e.target.id==='c0'&&['Mostra','Cas'].includes(controls[0][0]))el(controls[0][0]==='Cas'?'c2':'c1').value=0
+   if(controls[0][0]==='Incidència'&&e.target.id!=='c2'){
+     el('c2').value=0
+     if(e.target.id==='c0')el('c1').value=0
+   }
+   update()
+ }
+ el('reset').onclick=()=>{state={};controls.forEach((a,i)=>el('c'+i).value=a[3]??0);el('help').open=false;update()}
+ update()
+})([["Longitud",5,100,30,5,"m"],["Freqüència de prova",["200 MHz","500 MHz","800 MHz"]],["Cable",["A","B"]]],([m,f,k],{blocks,bar,fmt,show})=>{
+ const a=[[12,19,25],[8,13,17]][k][f],loss=m*a/100,n=65-loss
+ show(blocks([['Entrada','65 dBµV'],['Pèrdua',fmt(loss,2)+' dB'],['Sortida',fmt(n,2)+' dBµV']])+bar(n/65,a+' dB per cada 100 m'),a+' × '+m+' / 100 = '+fmt(loss,2)+' dB de pèrdua. '+(n>=55?'Arribes a l’objectiu de nivell.':'Falta nivell.'),m===50&&f===2&&n>=55)
+})</script></body></html>

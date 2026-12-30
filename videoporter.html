@@ -1,0 +1,45 @@
+<!doctype html><html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Videoporter de dos habitatges</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:760px;padding:12px;color:#18354a;font:16px/1.4 system-ui;background:#f1f5f7}header,nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}select,button{font:inherit;border:1px solid #acc1cc;border-radius:8px;padding:8px;background:white;color:inherit;cursor:pointer}button:enabled{color:white;background:#096963;border-color:#096963}button:disabled{opacity:.55;cursor:default}svg{display:block;width:100%;margin:8px auto;font:600 17px system-ui;fill:#17364a}output{display:block;padding:10px 12px;border-left:4px solid #078077;background:white;margin:10px 0}details{font-size:15px}summary{cursor:pointer;font-weight:600}.on{fill:#63e2c5}.lit{stroke:#028570;stroke-width:6}nav button{flex:auto}
+</style>
+<header><b>Videoporter de dos habitatges</b><label>Prova <select id="mode"><option>Funcionament normal</option><option>Avaria A</option><option>Avaria B</option></select></label></header>
+<svg viewBox="0 0 640 290" role="img" aria-label="Esquema funcional. La placa de carrer comunica amb dos monitors a través del bus. L’alimentador subministra energia al sistema i la placa controla l’obreportes.">
+<defs><g id="monitor"><rect width="126" height="80" rx="9" fill="#fff" stroke="#92afbf" stroke-width="2"/><rect x="10" y="9" width="106" height="48" rx="4" fill="#203d51"/><circle cx="63" cy="68" r="5" fill="#829ba9"/></g><g id="person" fill="#63e2c5"><circle cx="63" cy="26" r="10"/><path d="M43 54Q45 26 63 42Q81 26 83 54Z"/></g></defs>
+<g stroke="#829ba9" stroke-width="4" fill="none"><path id="bus" d="M130 112H391"/><path id="p1" d="M391 112V224H471"/><path id="p2" d="M391 112V65H471"/><path d="M267 112V185"/><path id="doorwire" d="M80 185V220"/></g>
+<g text-anchor="middle"><text x="81" y="26">Placa de carrer</text>
+<rect x="31" y="38" width="99" height="147" rx="9" fill="#456275"/><circle cx="80" cy="62" r="16" fill="#122d43"/><circle cx="85" cy="57" r="5" fill="#9dbccc"/><path d="M54 89h52m-52 7h52" stroke="white" stroke-width="3"/>
+<g fill="white"><rect x="43" y="108" width="52" height="28" rx="3"/><rect x="43" y="143" width="52" height="28" rx="3"/></g><text x="69" y="128">2n</text><text x="69" y="163">1r</text><circle id="b2" cx="113" cy="122" r="9" fill="#bfd0d9"/><circle id="b1" cx="113" cy="157" r="9" fill="#bfd0d9"/>
+<text x="261" y="97">Bus de dos fils</text><circle cx="267" cy="112" r="6"/><circle cx="391" cy="112" r="6"/>
+<rect x="195" y="185" width="144" height="57" rx="7" fill="#fff" stroke="#92afbf"/><path d="M207 197h120" stroke="#7793a3" stroke-width="7" stroke-dasharray="4 5"/><text x="267" y="227">Alimentador</text>
+<rect x="29" y="220" width="102" height="39" rx="6" fill="#456275"/><rect id="lock" x="46" y="226" width="68" height="27" rx="4" fill="#ccdae1"/><text x="80" y="246" id="state">Tancat</text><text x="80" y="282">Obreportes</text>
+<text x="534" y="19">2n pis</text><text x="534" y="177">1r pis</text></g>
+<g transform="translate(471 26)"><use href="#monitor"/><use href="#person" id="v2" visibility="hidden"/></g><g transform="translate(471 185)"><use href="#monitor"/><use href="#person" id="v1" visibility="hidden"/></g></svg>
+<nav><button id="call1">Truca al 1r</button><button id="call2">Truca al 2n</button><button id="talk">Respon</button><button id="open">Obre</button><button id="reset">Reinicia</button></nav>
+<output id="msg" aria-live="polite"></output><details id="hint"><summary>Pista de diagnosi</summary><span id="tip"></span></details>
+<script>
+const $=id=>document.getElementById(id)
+let floor=0,step=0
+function render(){
+ const mode=$('mode').selectedIndex,ring=floor>0&&!(mode===1&&floor===2),opened=step===3&&mode!==2
+ for(let n of [1,2]){
+ $('b'+n).setAttribute('class',floor===n?'on':'')
+ $('p'+n).setAttribute('class',floor===n&&ring?'lit':'')
+ $('v'+n).setAttribute('visibility',floor===n&&ring?'visible':'hidden')
+ }
+ $('bus').setAttribute('class',floor?'lit':'')
+ $('doorwire').setAttribute('class',opened?'lit':'')
+ $('lock').setAttribute('class',opened?'on':'')
+ $('state').textContent=opened?'Alliberat':'Tancat'
+ $('talk').disabled=!ring||step!==1
+ $('open').disabled=step!==2
+ $('msg').textContent=!floor?'Tria un pis i observa quin monitor rep la trucada.':!ring?'El monitor del 2n no sona ni mostra imatge. Prova el 1r.':step===1?'El monitor del '+(floor===1?'1r':'2n')+' sona i mostra la imatge. Respon a la trucada.':step===2?'La conversa se sent en tots dos sentits. Ja pots provar l’obertura.':opened?'L’obreportes allibera el pestell uns instants. La persona ja pot empènyer la porta.':'Hi ha imatge i so, però el pestell continua bloquejat. Prova l’altre pis.'
+ $('hint').open=false
+ $('tip').textContent=['El botó de la placa selecciona el monitor que té assignada aquella adreça.','Si el 1r funciona, revisa la derivació, les connexions i l’adreça del monitor del 2n.','Si falla l’obertura des de tots dos pisos, revisa els elements comuns del circuit d’obertura i el mecanisme de la porta.'][mode]
+}
+function reset(){floor=step=0;render()}
+$('mode').onchange=$('reset').onclick=reset
+for(let n of [1,2])$('call'+n).onclick=()=>{floor=n;step=1;render()}
+$('talk').onclick=()=>{step=2;render()}
+$('open').onclick=()=>{step=3;render()}
+reset()
+</script></html>
