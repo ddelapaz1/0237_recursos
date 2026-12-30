@@ -125,3 +125,11 @@ kbd{display:none}.eyebrow,.heading span{font-size:11px}
 .hero h1{font-size:9.55vw}.btn{font-size:3.4vw;padding:12px 3vw}.btn img{width:18px}
 .heading h2{font-size:7vw}dialog{padding:12px}#search{padding:6px 12px}
 }
+@media(max-width:800px){
+.hero .wrap{padding-bottom:49vw}
+.hero:before{background-size:90% auto;mask-image:linear-gradient(transparent 35%,black 53%)}
+}
+@media(max-width:520px){
+.hero .wrap{padding-bottom:58vw}
+.hero:before{background-size:100% auto;mask-image:linear-gradient(transparent 46%,black 58%)}
+}
