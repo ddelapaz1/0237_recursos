@@ -63,17 +63,18 @@ function build(){
  const L=i=>levels[i]??=scene.add(new T.Group())&&scene.children.at(-1)
  // Terreny i soterrani
  const g0=L(0),soil=[mat(0x2b2657),mat(0x2b2657),mat(0xffffff),mat(INK),mat(0x2b2657),mat(INK)]
- box(g0,3.6,H+.4,8,-6.95,-H/2-.2,-1,soil);box(g0,5.6,H+.4,8,7.95,-H/2-.2,-1,soil)
- box(g0,10.3,H+.4,1.8,0,-H/2-.2,-4.1,soil);box(g0,10.3,.25,6.2,0,-H-.28,-.1,cut())
+ // Cap cara no pot quedar al mateix pla que una altra de color diferent: parpellejarien en moure's la càmera
+ box(g0,3.59,H+.4,8.04,-6.955,-H/2-.2,-.98,soil);box(g0,5.59,H+.4,8.04,7.955,-H/2-.2,-.98,soil)
+ box(g0,10.32,H+.4,1.8,0,-H/2-.2,-4.1,soil);box(g0,10.32,.4,6.2,0,-H-.2,-.1,cut())
  // Arqueta d'entrada al carrer
- box(g0,.9,.06,.9,7,.03,1.4,INK);box(g0,.7,.04,.7,7,.07,1.4,0xf5b800);box(g0,.8,.8,.1,7,-.5,2.98,0xffffff)
+ box(g0,.9,.06,.9,7,.03,1.4,INK);box(g0,.7,.04,.7,7,.07,1.4,0xf5b800);box(g0,.8,.8,.1,7,-.5,3.02,0xffffff)
  for(const [x,z,s] of [[-7.6,-3.4,1],[-6.6,-4.1,.75],[9.6,.6,.9]]){cyl(g0,.08*s,1*s,x,.5*s,z,INK);ball(g0,.75*s,x,1.55*s,z,0x0fa968)}
  // Plantes: mur de fons, mur esquerre, envans i forjat
  for(let f=-1;f<4;f++){
   const g=L(f+1),y=f*H
-  box(g,10.2,H,.16,0,y+H/2,-3.08,wall());box(g,.18,H,6,-5.09,y+H/2,0,wall(1))
+  box(g,10.2,H,.16,0,y+H/2,-3.08,wall());box(g,.16,H,6,-5.08,y+H/2,0,wall(1))
   box(g,.12,H,2,-.56,y+H/2,-2,wall(1));box(g,.12,H,2,.56,y+H/2,-2,wall(1))
-  box(g,1,H,.03,0,y+H/2,-2.97,0xd9d6ee);box(g,.18,H,.5,5.09,y+H/2,-2.75,wall(1))
+  box(g,1,H,.03,0,y+H/2,-2.97,0xd9d6ee);box(g,.16,H,.5,5.08,y+H/2,-2.75,wall(1))
   box(g,10.36,.2,6.2,0,y+H,0,cut())
   box(g,.62,.5,.14,0,y+1.55,-2.86,0xffffff);box(g,.5,.38,.02,0,y+1.55,-2.78,INK)
   if(f>=0)for(const x of [-4.1,4.1]){box(g,.86,1.15,.05,x,y+1.42,-2.99,INK);box(g,.74,1.03,.03,x,y+1.42,-2.965,0xbcd3ff)}
@@ -87,7 +88,7 @@ function build(){
  // Planta baixa: portal amb placa de carrer i taller
  const g1=L(1)
  box(g1,.16,H-.2,1,-1.95,H/2,-2.4,wall(1));box(g1,1.25,2,.1,-3.1,1,-1,INK);box(g1,1.05,1.82,.12,-3.1,.98,-1,0xbcd3ff);box(g1,.06,.45,.1,-2.72,1,-.9,INK)
- box(g1,1.1,H-.2,.14,-1.9,H/2-.1,-1,wall());box(g1,1.2,H-.2,.14,-4.4,H/2-.1,-1,wall())
+ box(g1,1.1,H-.2,.14,-1.9,H/2,-1,wall());box(g1,1.2,H-.2,.14,-4.4,H/2,-1,wall())
  box(g1,.46,.8,.08,-1.75,1.4,-.9,0x2f5bff);box(g1,.28,.2,.03,-1.75,1.62,-.85,INK);for(let i=0;i<3;i++)box(g1,.26,.08,.03,-1.75,1.4-i*.13,-.85,0xffffff)
  person(g1,-1.9,.1,.7,INK,0xff5a1f,Math.PI)
  box(g1,2.7,.12,1,2.7,.92,-1.2,INK);for(const x of [1.5,3.9])box(g1,.12,.86,.85,x,.45,-1.2,INK)
@@ -108,7 +109,7 @@ function build(){
  box(g4,1.9,.08,.8,2.7,3*H+.85,-2.3,INK);for(const x of [1.85,3.55])box(g4,.08,.75,.7,x,3*H+.47,-2.3,INK);box(g4,.85,.55,.05,2.8,3*H+1.25,-2.45,INK);box(g4,.75,.45,.02,2.8,3*H+1.25,-2.41,0xbcd3ff);cyl(g4,.27,.5,2.8,3*H+.35,-1.3,0x7f5cff)
  // Coberta: ampit, RITS, Yagi, parabòlica i línia de vida
  const g5=L(5),y=R+.1
- box(g5,10.36,.5,.16,0,y+.25,-3.02,wall());box(g5,.16,.5,6.1,-5.1,y+.25,0,wall(1));box(g5,.16,.5,6.1,5.1,y+.25,0,wall(1))
+ box(g5,10.36,.5,.16,0,y+.25,-3.02,wall());box(g5,.16,.5,6.1,-5.09,y+.25,0,wall(1));box(g5,.16,.5,6.1,5.09,y+.25,0,wall(1))
  box(g5,3.3,1.9,.14,2.9,y+.95,-2.4,wall());box(g5,.14,1.9,2,1.3,y+.95,-1.4,wall(1));box(g5,.14,1.9,2,4.5,y+.95,-1.4,wall(1));box(g5,3.6,.16,2.4,2.9,y+1.98,-1.4,cut(0xff5a1f))
  rack(g5,2.2,y,-1.95,[CABLE.coax,0x0fa968]);rack(g5,3.4,y,-1.95,[CABLE.coax,0xf5b800])
  const m=[-.9,-.6];cyl(g5,.07,4.4,m[0],y+2.2,m[1],INK);for(const [a,b] of [[-2,-2.2],[.3,-2.2],[-.9,1.1]])rod(g5,[m[0],y+2.6,m[1]],[a,y,b],.02,INK)
@@ -167,7 +168,7 @@ function build(){
  for(const [from,to,only,c,spread] of [[[tw[0],top,tw[1]],[m[0]+1.6,y+4.1,m[1]-.3],null,INK,.95],[SAT.toArray(),[-3.5,y+1.9,-.6],'5.2',CABLE.coax,.5]]){
   const g=new T.Group(),A=new T.Vector3(...from),B=new T.Vector3(...to),dir=B.clone().sub(A),len=dir.length();dir.normalize()
   g.position.copy(A);{const n=new T.Vector3().crossVectors(dir,new T.Vector3(0,1,0)).normalize();g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(dir,new T.Vector3().crossVectors(n,dir),n))};scene.add(g)
-  const rings=Array.from({length:7},()=>{const o=new T.Mesh(new T.TubeGeometry(new(class extends T.LineCurve3{getPoint(t,v=new T.Vector3()){const a=(t-.5)*spread;return v.set(Math.cos(a),Math.sin(a),0)}getTangent(t,v=new T.Vector3()){const a=(t-.5)*spread;return v.set(-Math.sin(a),Math.cos(a),0)}}),24,.012,6),new T.MeshBasicMaterial({color:c,transparent:true}));g.add(o);return o})
+  const rings=Array.from({length:7},()=>{const o=new T.Mesh(new T.TubeGeometry(new(class extends T.LineCurve3{getPoint(t,v=new T.Vector3()){const a=(t-.5)*spread;return v.set(Math.cos(a),Math.sin(a),0)}getTangent(t,v=new T.Vector3()){const a=(t-.5)*spread;return v.set(-Math.sin(a),Math.cos(a),0)}}),24,.012,6),new T.MeshBasicMaterial({color:c,transparent:true,depthWrite:false}));g.add(o);return o})
   waves.push({g,rings,len,only})
  }
  // Zones que es poden tocar
@@ -222,6 +223,8 @@ function draw(dt){
  for(const p of ['az','el','d']){now[p]=clampStep(now[p],v[p],k);gap+=Math.abs(now[p]-v[p])}
  const sway=moving?Math.sin(time*.35)*.05:0,a=now.az+yaw+sway,d=now.d*(api.fit||1),e=now.el
  camera.position.set(now.at[0]+Math.sin(a)*Math.cos(e)*d,now.at[1]+Math.sin(e)*d,now.at[2]+Math.cos(a)*Math.cos(e)*d);camera.lookAt(...now.at)
+ // Plans de retall ajustats a la distància: més precisió de profunditat
+ camera.near=Math.max(1.5,d-20);camera.far=d+45;camera.updateProjectionMatrix()
  // Muntatge inicial: les plantes cauen al seu lloc una sola vegada
  const t=(performance.now()-born)/1000,net=scene.getObjectByName('net'),sat=scene.getObjectByName('sat'),building=t<2.3
  if(building||!api.built){
