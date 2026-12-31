@@ -3,14 +3,14 @@ const icon=name=>'<img alt="" src="icons/'+name+'.svg">'
 const topics=[...pages.inici.children.slice(0,9),'5.2','10','11','12']
 const titles=['Definició i normativa','Estructura de les ICT','Instal·lacions i serveis','Mitjans de transmissió','Ones electromagnètiques','Antenes','Distribució de senyals','Telefonia fixa','Interfonia i videoporter','Recepció per satèl·lit','Localització d’avaries','Reparació d’instal·lacions','Prevenció de riscos']
 // Un color de fons per bloc: edifici, medi, ràdio i televisió, veu i porter, manteniment
-const grounds=['groc','groc','groc','aigua','aigua','taronja','taronja','verd','verd','taronja','violeta','violeta','violeta']
+const grounds=['tomaquet','tomaquet','tomaquet','turquesa','turquesa','ocre','ocre','rosa','rosa','ocre','sorra','sorra','sorra']
 const title=k=>titles[topics.indexOf(k)]||pages[k].title
 function topKey(k){while(pages[k].parent&&pages[k].parent!=='inici')k=pages[k].parent;return k}
 const rootOf=k=>pages[k]?topKey(k):''
 const topicIndex=k=>topics.indexOf(rootOf(k))
 labs.sort((a,b)=>topicIndex(a.key)-topicIndex(b.key))
 const link=(k,s)=>'<a class="sub" href="#'+k+'">'+s+'</a>'
-const groundOf=k=>'var(--'+(grounds[topicIndex(k)]||'groc')+')'
+const groundOf=k=>'var(--'+(grounds[topicIndex(k)]||'tomaquet')+')'
 const paint=k=>document.body.style.setProperty('--ground',groundOf(k))
 const stage='<div class="escena"><button class="moviment" type="button"></button></div>'
 function cards(list){

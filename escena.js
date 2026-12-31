@@ -1,7 +1,7 @@
 // Edifici seccionat en 3D. Cada tema del mòdul té un lloc a l'edifici, i la càmera hi va.
 // Ús: Escena.mount(element) · Escena.focus(tema) · Escena.onpick / Escena.onhover
 const Escena=(()=>{
-const T=THREE,INK=0x151238,CABLE={coax:0xff5a1f,fibra:0xf5b800,parell:0x0fa968,porter:0x2f5bff}
+const T=THREE,INK=0x3b1220,CABLE={coax:0xd9401f,fibra:0xffd35c,parell:0x1f8a7d,porter:0xc4466e}
 const H=2.4,R=4*H // alçada de planta i cota de la coberta
 // at: punt que es mira · az/el: angles · d: distància · on: xarxes amb senyal · tag: què s'hi veu
 const VIEWS={
@@ -27,24 +27,24 @@ const mats={},mat=c=>mats[c]??=new T.MeshLambertMaterial({color:c})
 const BOX=()=>BOX.g??=new T.BoxGeometry(1,1,1)
 
 function add(parent,geo,m,x,y,z,cast=true){const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o}
-const box=(g,w,h,d,x,y,z,c=0xffffff)=>{const o=add(g,BOX(),Array.isArray(c)?c:mat(c),x,y,z);o.scale.set(w,h,d);return o}
-const cyl=(g,r,h,x,y,z,c=0xffffff,r2=r,n=20)=>add(g,new T.CylinderGeometry(r2,r,h,n),mat(c),x,y,z)
-const ball=(g,r,x,y,z,c=0xffffff)=>add(g,new T.SphereGeometry(r,20,14),mat(c),x,y,z)
+const box=(g,w,h,d,x,y,z,c=0xffe2b8)=>{const o=add(g,BOX(),Array.isArray(c)?c:mat(c),x,y,z);o.scale.set(w,h,d);return o}
+const cyl=(g,r,h,x,y,z,c=0xffe2b8,r2=r,n=20)=>add(g,new T.CylinderGeometry(r2,r,h,n),mat(c),x,y,z)
+const ball=(g,r,x,y,z,c=0xffe2b8)=>add(g,new T.SphereGeometry(r,20,14),mat(c),x,y,z)
 // Barra recta entre dos punts
 function rod(g,a,b,r,c){
  const A=new T.Vector3(...a),B=new T.Vector3(...b),o=cyl(g,r,A.distanceTo(B),0,0,0,c,r,10)
  o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize());return o
 }
 // La cara tallada de murs i forjats va en tinta, com en una secció d'arquitectura
-const cut=(c=0xffffff)=>[mat(INK),mat(INK),mat(c),mat(c),mat(INK),mat(c)]
+const cut=(c=0xffe2b8)=>[mat(INK),mat(INK),mat(c),mat(c),mat(INK),mat(c)]
 
 // Murs: dins blancs, talls en tinta. side: mur vist de costat (+x); si no, vist de front (+z)
-const wall=side=>{const w=mat(0xffffff),k=mat(INK);return side?[w,w,k,w,k,k]:[k,k,k,w,w,k]}
+const wall=side=>{const w=mat(0xffe2b8),k=mat(INK);return side?[w,w,k,w,k,k]:[k,k,k,w,w,k]}
 
 function person(g,x,y,z,helmet,body,turn=0){
  const p=new T.Group();p.position.set(x,y,z);p.rotation.y=turn;g.add(p)
  box(p,.16,.62,.18,-.11,.31,0,INK);box(p,.16,.62,.18,.11,.31,0,INK)
- cyl(p,.25,.66,0,.94,0,body,.2);ball(p,.17,0,1.43,0,0xf0b48f)
+ cyl(p,.25,.66,0,.94,0,body,.2);ball(p,.17,0,1.43,0,0xe8a27c)
  add(p,new T.SphereGeometry(.21,20,10,0,7,0,1.6),mat(helmet),0,1.46,0);cyl(p,.25,.03,0,1.47,.04,helmet)
  rod(p,[-.24,1.18,0],[-.2,.86,.36],.06,body);rod(p,[.24,1.18,0],[.2,.86,.36],.06,body)
  return p
@@ -56,62 +56,62 @@ function tv(g,x,y,screen){
 function sofa(g,x,y,z,c){box(g,1.9,.36,.75,x,y+.3,z,c);box(g,.22,.62,.75,x-.95,y+.31,z,c);box(g,.22,.62,.75,x+.95,y+.31,z,c);box(g,1.9,.75,.2,x,y+.45,z+.42,c)}
 function rack(g,x,y,z,leds,n=6){
  box(g,.95,1.7,.55,x,y+.85,z,INK)
- for(let i=0;i<n;i++){box(g,.8,.17,.04,x,y+.3+i*.235,z+.29,0xe7e6f3);for(let k=0;k<4;k++)box(g,.07,.07,.03,x-.28+k*.15,y+.3+i*.235,z+.315,leds[(i+k)%leds.length])}
+ for(let i=0;i<n;i++){box(g,.8,.17,.04,x,y+.3+i*.235,z+.29,0xffe9c9);for(let k=0;k<4;k++)box(g,.07,.07,.03,x-.28+k*.15,y+.3+i*.235,z+.315,leds[(i+k)%leds.length])}
 }
 
 function build(){
  const L=i=>levels[i]??=scene.add(new T.Group())&&scene.children.at(-1)
  // Terreny i soterrani
- const g0=L(0),soil=[mat(0x2b2657),mat(0x2b2657),mat(0xffffff),mat(INK),mat(0x2b2657),mat(INK)]
+ const g0=L(0),soil=[mat(0x8f2f2a),mat(0x8f2f2a),mat(0xffe2b8),mat(INK),mat(0x8f2f2a),mat(INK)]
  // Cap cara no pot quedar al mateix pla que una altra de color diferent: parpellejarien en moure's la càmera
  box(g0,3.59,H+.4,8.04,-6.955,-H/2-.2,-.98,soil);box(g0,5.59,H+.4,8.04,7.955,-H/2-.2,-.98,soil)
  box(g0,10.32,H+.4,1.8,0,-H/2-.2,-4.1,soil);box(g0,10.32,.4,6.2,0,-H-.2,-.1,cut())
  // Arqueta d'entrada al carrer
- box(g0,.9,.06,.9,7,.03,1.4,INK);box(g0,.7,.04,.7,7,.07,1.4,0xf5b800);box(g0,.8,.8,.1,7,-.5,3.02,0xffffff)
- for(const [x,z,s] of [[-7.6,-3.4,1],[-6.6,-4.1,.75],[9.6,.6,.9]]){cyl(g0,.08*s,1*s,x,.5*s,z,INK);ball(g0,.75*s,x,1.55*s,z,0x0fa968)}
+ box(g0,.9,.06,.9,7,.03,1.4,INK);box(g0,.7,.04,.7,7,.07,1.4,0xffd35c);box(g0,.8,.8,.1,7,-.5,3.02,0xffe2b8)
+ for(const [x,z,s] of [[-7.6,-3.4,1],[-6.6,-4.1,.75],[9.6,.6,.9]]){cyl(g0,.08*s,1*s,x,.5*s,z,INK);ball(g0,.75*s,x,1.55*s,z,0x1f8a7d)}
  // Plantes: mur de fons, mur esquerre, envans i forjat
  for(let f=-1;f<4;f++){
   const g=L(f+1),y=f*H
   box(g,10.2,H,.16,0,y+H/2,-3.08,wall());box(g,.16,H,6,-5.08,y+H/2,0,wall(1))
   box(g,.12,H,2,-.56,y+H/2,-2,wall(1));box(g,.12,H,2,.56,y+H/2,-2,wall(1))
-  box(g,1,H,.03,0,y+H/2,-2.97,0xd9d6ee);box(g,.16,H,.5,5.08,y+H/2,-2.75,wall(1))
+  box(g,1,H,.03,0,y+H/2,-2.97,0xf6cb95);box(g,.16,H,.5,5.08,y+H/2,-2.75,wall(1))
   box(g,10.36,.2,6.2,0,y+H,0,cut())
-  box(g,.62,.5,.14,0,y+1.55,-2.86,0xffffff);box(g,.5,.38,.02,0,y+1.55,-2.78,INK)
-  if(f>=0)for(const x of [-4.1,4.1]){box(g,.86,1.15,.05,x,y+1.42,-2.99,INK);box(g,.74,1.03,.03,x,y+1.42,-2.965,0xbcd3ff)}
+  box(g,.62,.5,.14,0,y+1.55,-2.86,0xffe2b8);box(g,.5,.38,.02,0,y+1.55,-2.78,INK)
+  if(f>=0)for(const x of [-4.1,4.1]){box(g,.86,1.15,.05,x,y+1.42,-2.99,INK);box(g,.74,1.03,.03,x,y+1.42,-2.965,0x8fd0c4)}
  }
  // Soterrani: garatge i RITI
- box(g0,2.9,.5,1.35,-2.9,-1.93,-.3,0x2f5bff);box(g0,1.6,.45,1.2,-3,-1.5,-.3,0xbcd3ff);box(g0,1.5,.06,1.22,-3,-1.27,-.3,0x2f5bff)
+ box(g0,2.9,.5,1.35,-2.9,-1.93,-.3,0x1f8a7d);box(g0,1.6,.45,1.2,-3,-1.5,-.3,0x8fd0c4);box(g0,1.5,.06,1.22,-3,-1.27,-.3,0x1f8a7d)
  for(const x of [-3.85,-1.95])for(const z of [-.95,.35]){const w=cyl(g0,.27,.2,x,-2.13,z,INK);w.rotation.x=Math.PI/2}
- rack(g0,1.6,-H,-2.5,[0xf5b800,0xf5b800,0x0fa968]);rack(g0,2.75,-H,-2.5,[0x0fa968,0xf5b800,0x2f5bff]);rack(g0,3.9,-H,-2.5,[0xff5a1f,0xf5b800])
- const reel=(x,z,c)=>{const q=new T.Group();q.position.set(x,-1.86,z);q.rotation.z=Math.PI/2;g0.add(q);cyl(q,.42,.42,0,0,0,c);cyl(q,.54,.06,0,.24,0,0xffffff);cyl(q,.54,.06,0,-.24,0,0xffffff)}
+ rack(g0,1.6,-H,-2.5,[0xffd35c,0xffd35c,0x1f8a7d]);rack(g0,2.75,-H,-2.5,[0x1f8a7d,0xffd35c,0x1f8a7d]);rack(g0,3.9,-H,-2.5,[0xf2a516,0xffd35c])
+ const reel=(x,z,c)=>{const q=new T.Group();q.position.set(x,-1.86,z);q.rotation.z=Math.PI/2;g0.add(q);cyl(q,.42,.42,0,0,0,c);cyl(q,.54,.06,0,.24,0,0xffe2b8);cyl(q,.54,.06,0,-.24,0,0xffe2b8)}
  reel(1.6,-.2,CABLE.coax);reel(2.9,.35,CABLE.fibra);reel(4.1,-.1,CABLE.parell)
  // Planta baixa: portal amb placa de carrer i taller
  const g1=L(1)
- box(g1,.16,H-.2,1,-1.95,H/2,-2.4,wall(1));box(g1,1.25,2,.1,-3.1,1,-1,INK);box(g1,1.05,1.82,.12,-3.1,.98,-1,0xbcd3ff);box(g1,.06,.45,.1,-2.72,1,-.9,INK)
+ box(g1,.16,H-.2,1,-1.95,H/2,-2.4,wall(1));box(g1,1.25,2,.1,-3.1,1,-1,INK);box(g1,1.05,1.82,.12,-3.1,.98,-1,0x8fd0c4);box(g1,.06,.45,.1,-2.72,1,-.9,INK)
  box(g1,1.1,H-.2,.14,-1.9,H/2,-1,wall());box(g1,1.2,H-.2,.14,-4.4,H/2,-1,wall())
- box(g1,.46,.8,.08,-1.75,1.4,-.9,0x2f5bff);box(g1,.28,.2,.03,-1.75,1.62,-.85,INK);for(let i=0;i<3;i++)box(g1,.26,.08,.03,-1.75,1.4-i*.13,-.85,0xffffff)
- person(g1,-1.9,.1,.7,INK,0xff5a1f,Math.PI)
+ box(g1,.46,.8,.08,-1.75,1.4,-.9,0x1f8a7d);box(g1,.28,.2,.03,-1.75,1.62,-.85,INK);for(let i=0;i<3;i++)box(g1,.26,.08,.03,-1.75,1.4-i*.13,-.85,0xffe2b8)
+ person(g1,-1.9,.1,.7,INK,0xf2a516,Math.PI)
  box(g1,2.7,.12,1,2.7,.92,-1.2,INK);for(const x of [1.5,3.9])box(g1,.12,.86,.85,x,.45,-1.2,INK)
- box(g1,.7,.42,.4,2,1.2,-1.35,0xff5a1f);box(g1,.4,.24,.02,1.92,1.22,-1.14,0xbcd3ff);cyl(g1,.05,.5,3.3,1.05,-1.1,0x0fa968).rotation.z=1.4;box(g1,.5,.26,.32,3.6,1.12,-1.35,0xf5b800)
- box(g1,1.7,.9,.05,2.4,1.72,-2.96,0xd9d6ee);for(let i=0;i<5;i++)box(g1,.08,.3+i%3*.14,.05,1.75+i*.32,1.72,-2.9,[INK,0xff5a1f,0x0fa968][i%3])
- person(g1,2.8,.1,-.1,0xf5b800,0x7f5cff,Math.PI)
+ box(g1,.7,.42,.4,2,1.2,-1.35,0xf2a516);box(g1,.4,.24,.02,1.92,1.22,-1.14,0x8fd0c4);cyl(g1,.05,.5,3.3,1.05,-1.1,0x1f8a7d).rotation.z=1.4;box(g1,.5,.26,.32,3.6,1.12,-1.35,0xffd35c)
+ box(g1,1.7,.9,.05,2.4,1.72,-2.96,0xf6cb95);for(let i=0;i<5;i++)box(g1,.08,.3+i%3*.14,.05,1.75+i*.32,1.72,-2.9,[INK,0xf2a516,0x1f8a7d][i%3])
+ person(g1,2.8,.1,-.1,0xffd35c,0xc4466e,Math.PI)
  // Habitatges
  const g2=L(2),g3=L(3),g4=L(4)
- tv(g2,2.6,H+.1,0x0fa968);sofa(g2,2.6,H+.1,.4,0x7f5cff)
- box(g2,2.4,.9,.6,-3.4,H+.55,-2.6,0xd9d6ee);box(g2,2.5,.08,.68,-3.4,H+1.03,-2.6,INK);box(g2,.42,.5,.06,-1.3,H+1.45,-2.95,INK);box(g2,.32,.26,.03,-1.3,H+1.52,-2.9,0x2f5bff)
- cyl(g2,.75,.08,-2.8,H+.85,-.2,0xffffff);cyl(g2,.07,.75,-2.8,H+.45,-.2,INK);for(const x of [-3.9,-1.7])cyl(g2,.26,.45,x,H+.33,-.2,0xff5a1f)
+ tv(g2,2.6,H+.1,0x1f8a7d);sofa(g2,2.6,H+.1,.4,0xc4466e)
+ box(g2,2.4,.9,.6,-3.4,H+.55,-2.6,0xf6cb95);box(g2,2.5,.08,.68,-3.4,H+1.03,-2.6,INK);box(g2,.42,.5,.06,-1.3,H+1.45,-2.95,INK);box(g2,.32,.26,.03,-1.3,H+1.52,-2.9,0x1f8a7d)
+ cyl(g2,.75,.08,-2.8,H+.85,-.2,0xffe2b8);cyl(g2,.07,.75,-2.8,H+.45,-.2,INK);for(const x of [-3.9,-1.7])cyl(g2,.26,.45,x,H+.33,-.2,0xf2a516)
  box(g3,1.5,.08,.8,2.3,2*H+.85,-1.4,INK);for(const x of [1.65,2.95])box(g3,.08,.75,.7,x,2*H+.47,-1.4,INK)
- box(g3,.62,.16,.5,2.3,2*H+.98,-1.4,0x0fa968);const hs=rod(g3,[1.95,2*H+1.16,-1.4],[2.65,2*H+1.16,-1.4],.07,0x0fa968);ball(g3,.12,1.97,2*H+1.1,-1.4,0x0fa968);ball(g3,.12,2.63,2*H+1.1,-1.4,0x0fa968)
- sofa(g3,2.4,2*H+.1,.7,0xf5b800)
+ box(g3,.62,.16,.5,2.3,2*H+.98,-1.4,0x1f8a7d);const hs=rod(g3,[1.95,2*H+1.16,-1.4],[2.65,2*H+1.16,-1.4],.07,0x1f8a7d);ball(g3,.12,1.97,2*H+1.1,-1.4,0x1f8a7d);ball(g3,.12,2.63,2*H+1.1,-1.4,0x1f8a7d)
+ sofa(g3,2.4,2*H+.1,.7,0xffd35c)
  box(g3,.26,.26,.05,-3,2*H+.65,-2.97,INK)
- person(g3,-3.3,2*H+.1,-1.2,0xf5b800,0xff5a1f,.75);box(g3,.62,.42,.2,-2.75,2*H+1.02,-.85,INK).rotation.y=.4;box(g3,.44,.27,.02,-2.71,2*H+1.04,-.74,0x8dffc4).rotation.y=.4
- tv(g4,-2.9,3*H+.1,0xff5a1f);sofa(g4,-2.9,3*H+.1,.4,0x2f5bff);box(g4,.24,.24,.05,-1.55,3*H+.6,-2.97,INK)
- box(g4,1.9,.08,.8,2.7,3*H+.85,-2.3,INK);for(const x of [1.85,3.55])box(g4,.08,.75,.7,x,3*H+.47,-2.3,INK);box(g4,.85,.55,.05,2.8,3*H+1.25,-2.45,INK);box(g4,.75,.45,.02,2.8,3*H+1.25,-2.41,0xbcd3ff);cyl(g4,.27,.5,2.8,3*H+.35,-1.3,0x7f5cff)
+ person(g3,-3.3,2*H+.1,-1.2,0xffd35c,0xf2a516,.75);box(g3,.62,.42,.2,-2.75,2*H+1.02,-.85,INK).rotation.y=.4;box(g3,.44,.27,.02,-2.71,2*H+1.04,-.74,0xa8f0d8).rotation.y=.4
+ tv(g4,-2.9,3*H+.1,0xf2a516);sofa(g4,-2.9,3*H+.1,.4,0x1f8a7d);box(g4,.24,.24,.05,-1.55,3*H+.6,-2.97,INK)
+ box(g4,1.9,.08,.8,2.7,3*H+.85,-2.3,INK);for(const x of [1.85,3.55])box(g4,.08,.75,.7,x,3*H+.47,-2.3,INK);box(g4,.85,.55,.05,2.8,3*H+1.25,-2.45,INK);box(g4,.75,.45,.02,2.8,3*H+1.25,-2.41,0x8fd0c4);cyl(g4,.27,.5,2.8,3*H+.35,-1.3,0xc4466e)
  // Coberta: ampit, RITS, Yagi, parabòlica i línia de vida
  const g5=L(5),y=R+.1
  box(g5,10.36,.5,.16,0,y+.25,-3.02,wall());box(g5,.16,.5,6.1,-5.09,y+.25,0,wall(1));box(g5,.16,.5,6.1,5.09,y+.25,0,wall(1))
- box(g5,3.3,1.9,.14,2.9,y+.95,-2.4,wall());box(g5,.14,1.9,2,1.3,y+.95,-1.4,wall(1));box(g5,.14,1.9,2,4.5,y+.95,-1.4,wall(1));box(g5,3.6,.16,2.4,2.9,y+1.98,-1.4,cut(0xff5a1f))
- rack(g5,2.2,y,-1.95,[CABLE.coax,0x0fa968]);rack(g5,3.4,y,-1.95,[CABLE.coax,0xf5b800])
+ box(g5,3.3,1.9,.14,2.9,y+.95,-2.4,wall());box(g5,.14,1.9,2,1.3,y+.95,-1.4,wall(1));box(g5,.14,1.9,2,4.5,y+.95,-1.4,wall(1));box(g5,3.6,.16,2.4,2.9,y+1.98,-1.4,cut(0x1f8a7d))
+ rack(g5,2.2,y,-1.95,[CABLE.coax,0x1f8a7d]);rack(g5,3.4,y,-1.95,[CABLE.coax,0xffd35c])
  const m=[-.9,-.6];cyl(g5,.07,4.4,m[0],y+2.2,m[1],INK);for(const [a,b] of [[-2,-2.2],[.3,-2.2],[-.9,1.1]])rod(g5,[m[0],y+2.6,m[1]],[a,y,b],.02,INK)
  // La Yagi apunta al repetidor (+x)
  const yg=new T.Group();yg.position.set(m[0],y+4.1,m[1]);yg.rotation.y=.17;g5.add(yg)
@@ -120,21 +120,21 @@ function build(){
  cyl(g5,.09,1.2,-3.5,y+.6,-.6,INK)
  const dish=new T.Group();dish.position.set(-3.5,y+1.55,-.6);g5.add(dish)
  const pts=[];for(let i=0;i<=14;i++){const r=i/14*1.15;pts.push(new T.Vector2(r,r*r*.36))}
- const dm=new T.MeshLambertMaterial({color:0xffffff,side:T.DoubleSide});add(dish,new T.LatheGeometry(pts,40),dm,0,0,0)
+ const dm=new T.MeshLambertMaterial({color:0xffe2b8,side:T.DoubleSide});add(dish,new T.LatheGeometry(pts,40),dm,0,0,0)
  for(const a of [0,2.1,4.2])rod(dish,[Math.cos(a)*1.1,.43,Math.sin(a)*1.1],[0,1.25,0],.025,INK);cyl(dish,.13,.3,0,1.25,0,CABLE.coax)
  const SAT=new T.Vector3(-8.2,16.4,3.4);dish.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),SAT.clone().sub(dish.position).normalize())
- for(const x of [-4.7,-1.6])cyl(g5,.05,1.1,x,y+.55,2.2,INK);rod(g5,[-4.7,y+1.05,2.2],[-1.6,y+1.05,2.2],.03,0xff5a1f)
- person(g5,-3.3,y,1.55,0xf5b800,0x0fa968,.3);rod(g5,[-3.3,y+1,1.7],[-3,y+1.05,2.2],.025,0xff5a1f)
+ for(const x of [-4.7,-1.6])cyl(g5,.05,1.1,x,y+.55,2.2,INK);rod(g5,[-4.7,y+1.05,2.2],[-1.6,y+1.05,2.2],.03,0xf2a516)
+ person(g5,-3.3,y,1.55,0xffd35c,0x1f8a7d,.3);rod(g5,[-3.3,y+1,1.7],[-3,y+1.05,2.2],.025,0xf2a516)
  // Repetidor
  const tw=[8.4,-2.8],top=15.6
  for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]])rod(g0,[tw[0]+a*.95,0,tw[1]+b*.95],[tw[0]+a*.16,top-1.6,tw[1]+b*.16],.06,INK)
  for(let i=0;i<8;i++){const q=k=>.95-.79*k*1.75/(top-1.6),a=q(i),b=q(i+1),y0=i*1.75,y1=y0+1.75
   for(const [u,v] of [[[-a,a],[b,b]],[[a,a],[-b,b]],[[a,a],[b,-b]],[[-a,-a],[-b,b]]])rod(g0,[tw[0]+u[0],y0,tw[1]+u[1]],[tw[0]+v[0],y1,tw[1]+v[1]],.028,INK)}
- cyl(g0,.07,2,tw[0],top-.7,tw[1],0xff5a1f);for(const s of [-.42,.42])box(g0,.12,1,.2,tw[0]+s,top-2,tw[1]+.2,0xffffff)
+ cyl(g0,.07,2,tw[0],top-.7,tw[1],0xf2a516);for(const s of [-.42,.42])box(g0,.12,1,.2,tw[0]+s,top-2,tw[1]+.2,0xffe2b8)
  // Satèl·lit
  const st=new T.Group();st.name='sat';st.position.copy(SAT);st.rotation.set(.35,.5,-.25);g5.add(st)
- box(st,.75,.95,.75,0,0,0,0xf5b800);for(const s of [-1,1]){rod(st,[0,0,0],[s*.8,0,0],.04,INK);for(const k of [0,1]){box(st,.95,.75,.05,s*(1.25+k),0,0,0x2f5bff);box(st,.03,.75,.07,s*(1.25+k),0,0,INK)}}
- cyl(st,.42,.2,0,-.6,0,0xffffff,.12)
+ box(st,.75,.95,.75,0,0,0,0xffd35c);for(const s of [-1,1]){rod(st,[0,0,0],[s*.8,0,0],.04,INK);for(const k of [0,1]){box(st,.95,.75,.05,s*(1.25+k),0,0,0x1f8a7d);box(st,.03,.75,.07,s*(1.25+k),0,0,INK)}}
+ cyl(st,.42,.2,0,-.6,0,0xffe2b8,.12)
 
  // Cables
  const net=new T.Group();net.name='net';scene.add(net)
@@ -159,7 +159,7 @@ function build(){
  cable('parell',[...pr,[.1,3*H+.4,zs],[3.4,3*H+.4,-2.9],[3.4,3*H+.95,-2.4]])
  const po=[[-1.75,1.8,-.95],[-1.75,2.2,-1.1],[-1.75,2.2,-2.9],[-.12,2.2,zs]]
  cable('porter',[...po,[-.12,H+1.45,zs],[-1.3,H+1.45,-2.92]])
- cable('porter',[...po,[-.12,3*H+1.5,zs],[1.2,3*H+1.5,-2.92]]);box(net,.36,.46,.06,1.25,3*H+1.5,-2.93,INK);box(net,.26,.22,.03,1.25,3*H+1.56,-2.89,0x2f5bff)
+ cable('porter',[...po,[-.12,3*H+1.5,zs],[1.2,3*H+1.5,-2.92]]);box(net,.36,.46,.06,1.25,3*H+1.5,-2.93,INK);box(net,.26,.22,.03,1.25,3*H+1.56,-2.89,0x1f8a7d)
  for(const type in CABLE){
   const list=sockets.filter(s=>s.type===type),mesh=new T.InstancedMesh(new T.SphereGeometry(.105,14,10),mat(CABLE[type]),list.reduce((a,s)=>a+s.n,0))
   mesh.frustumCulled=false;net.add(mesh);beads.push({type,list,mesh})
@@ -181,7 +181,7 @@ function init(){
  try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch{ok=false;return}
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false
  scene=new T.Scene();camera=new T.PerspectiveCamera(26,1,1,160)
- scene.add(new T.HemisphereLight(0xffffff,0xc9c2f5,2.1))
+ scene.add(new T.HemisphereLight(0xffffff,0xe59b78,2.1))
  const sun=new T.DirectionalLight(0xffffff,1.75);sun.position.set(13,24,22);sun.target.position.set(0,5,0);sun.castShadow=true
  sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-14,right:14,top:15,bottom:-14,near:1,far:70});sun.shadow.normalBias=.04;sun.shadow.radius=3
  scene.add(sun,sun.target)

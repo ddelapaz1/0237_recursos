@@ -18,8 +18,8 @@ Web estàtic sense pas de compilació. GitHub Pages publica l’arrel de main. E
 ## Aspecte visual
 
 - La portada i la capçalera dels temes mostren un edifici seccionat en 3D, definit a [escena.js](escena.js). `VIEWS` indica on mira la càmera en cada tema, quina etiqueta surt i quines xarxes porten senyal. Si el navegador no té WebGL, el web funciona igual sense l’escena.
-- Els estils són a [estil.css](estil.css). Cada bloc de temes té un color del codi de fibra TIA-598, assignat a `grounds` dins de [web.js](web.js).
+- Els estils són a [estil.css](estil.css). Cada bloc de temes té un color de fons, assignat a `grounds` dins de [web.js](web.js).
 - [three.min.js](three.min.js) és un paquet reduït de three.js 0.188 amb només les classes que fa servir l’escena.
 - Les miniatures de [simuladors/mini](simuladors/mini) són l’estat inicial de cada pràctica. Cal refer-les si en canvia l’esquema.
 
-Tipografies Anybody i Atkinson Hyperlegible Next, three.js, icones Lucide i fórmules KaTeX amb les llicències adjuntes.
+Tipografies Bowlby One i Outfit, three.js, icones Lucide i fórmules KaTeX amb les llicències adjuntes.
