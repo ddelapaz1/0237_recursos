@@ -83,6 +83,13 @@ aside{position:sticky;top:24px;align-self:start;max-height:94vh;overflow:auto;fo
 aside a{display:grid;grid-template-columns:2.4em 1fr;padding:8px 10px;border-radius:10px}
 aside a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 aside .selected{background:var(--ground);font-weight:700}
+aside ul{list-style:none;margin:4px 0 10px 18px;padding:0 0 0 8px;border-left:2px solid var(--ground)}
+aside ul ul{margin:0 0 4px 8px}
+aside li{margin:0}
+aside li a{display:flex;gap:8px;padding:6px 8px;font-size:15px}
+aside li span{flex:none}
+aside li b{font-weight:inherit;min-width:0;overflow-wrap:break-word}
+aside li [aria-current]{font-weight:700;background:color-mix(in srgb,var(--ground) 32%,var(--paper))}
 article{min-width:0;font-size:clamp(19px,1.25vw,36px);line-height:1.65;overflow-wrap:break-word}
 article>:first-child{margin-top:0}
 article h2,article h3,article h4{margin:1.8em 0 .55em}

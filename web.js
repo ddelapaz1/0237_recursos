@@ -20,12 +20,30 @@ function home(){
  return '<div class="portada">'+'<section class="intro"><h1><span>Infraestructures</span> <span>comunes de</span> <span>telecomunicacions</span></h1><p>Tot el mòdul 0237 dins d’un edifici. Toca una part per obrir-ne els apunts, o arrossega per girar-lo.</p><div class="actions"><a class="btn" href="#apunts">Apunts '+icon('arrow-down')+'</a><a class="btn outline" href="#simuladors">'+icon('circle-play')+' Simuladors</a></div></section>'+stage+'<section class="temes" id="apunts"><h2>13 temes</h2><ol>'+topics.map(k=>'<li><a class="fila" data-topic="'+k+'" href="#'+k+'"><span>'+k+'</span>'+title(k)+'</a></li>').join('')+'</ol></section></div>'
 }
 function indexPage(name,content,cls=''){return '<section class="pagina '+cls+'"><h1>'+name+'</h1>'+content+'</section>'}
+// Subapartats del menú: les fitxes filles del tema obert, desplegades fins a la fitxa actual.
+// Si el tema no té fitxes, les seccions de la mateixa pàgina.
+function sections(root){
+ const all=[...root.querySelectorAll('summary,h2,h3')].filter(e=>e.matches('summary')?!e.parentElement.parentElement?.closest('details'):!e.closest('details'))
+ const pick=(tag,ok=()=>true)=>all.filter(e=>e.matches(tag)&&ok(e.textContent.trim())&&!/^Simulació/.test(e.textContent.trim()))
+ return [pick('summary',t=>/^\d/.test(t)),pick('h2'),pick('h3')].find(l=>l.length>1)||[]
+}
+const entry=(text,attrs)=>{const [,n,t]=text.trim().match(/^(\d+(?:\.\d+)*)\.?\s+(.*)$/s)||[,'',text];return '<li><a '+attrs+'>'+(n?'<span>'+n+'</span>':'')+'<b>'+t+'</b></a>'}
+function subnav(node,k){
+ const kids=pages[node].children
+ if(kids.length){
+  const open=[];for(let p=k;p;p=pages[p].parent)open.push(p)
+  return '<ul>'+kids.map(c=>entry(pages[c].title,'href="#'+c+'"'+(c===k?' aria-current="page"':''))+(open.includes(c)&&pages[c].children.length?subnav(c,k):'')+'</li>').join('')+'</ul>'
+ }
+ const t=document.createElement('template');t.innerHTML=pages[node].html
+ const list=sections(t.content)
+ return list.length?'<ul>'+list.map((e,i)=>entry(e.textContent,'href="#'+node+'" data-section="'+i+'"')+'</li>').join('')+'</ul>':''
+}
 function article(k){
  const a=pages[k],root=topKey(k), path=[]
  for(let p=a.parent;p&&p!=='inici';p=pages[p].parent)path.unshift('<a href="#'+p+'">'+title(p)+'</a>')
  const siblings=topics.includes(k)?topics:pages[a.parent].children, next=siblings[siblings.indexOf(k)+1]
  const known=topics.includes(root),side=known?topics:['presentacions-genially','videos']
- return '<div class="cap'+(known?'':' plana')+'"><div class="text"><div class="crumb"><a href="#'+(known?'apunts':'recursos')+'">'+(known?'Apunts':'Recursos')+'</a>'+path.join('')+'</div><h1'+(a.title.length>44?' class="llarg"':'')+'>'+a.title+'</h1>'+(a.lab?'<a class="btn" href="#lab/'+k+'">'+icon('circle-play')+' Simulador</a>':'')+'</div>'+(known?stage:'')+'</div><div class="layout"><aside>'+side.map(t=>'<a class="'+(t===root?'selected':'')+'" href="#'+t+'"><span>'+(topics.includes(t)?t:'')+'</span>'+title(t)+'</a>').join('')+'</aside><article>'+a.html+(next?'<hr>'+link(next,'Següent: '+title(next)):'')+'</article></div>'
+ return '<div class="cap'+(known?'':' plana')+'"><div class="text"><div class="crumb"><a href="#'+(known?'apunts':'recursos')+'">'+(known?'Apunts':'Recursos')+'</a>'+path.join('')+'</div><h1'+(a.title.length>44?' class="llarg"':'')+'>'+a.title+'</h1>'+(a.lab?'<a class="btn" href="#lab/'+k+'">'+icon('circle-play')+' Simulador</a>':'')+'</div>'+(known?stage:'')+'</div><div class="layout"><aside>'+side.map(t=>'<a class="'+(t===root?'selected':'')+'" href="#'+t+'"'+(t===k?' aria-current="page"':'')+'><span>'+(topics.includes(t)?t:'')+'</span>'+title(t)+'</a>'+(known&&t===root?subnav(t,k):'')).join('')+'</aside><article>'+a.html+(next?'<hr>'+link(next,'Següent: '+title(next)):'')+'</article></div>'
 }
 // Tema actiu de la portada: el que passa pel centre de la pantalla, o el que s'assenyala
 function choose(k){
@@ -47,6 +65,13 @@ function stageUp(k){
  const b=$('.moviment'),name=()=>b.textContent=Escena.motion?'Atura el moviment':'Activa el moviment'
  name();b.onclick=()=>{Escena.setMotion(!Escena.motion);name()}
 }
+main.addEventListener('click',e=>{
+ const a=e.target.closest('[data-section]');if(!a)return
+ e.preventDefault()
+ const target=sections($('article'))[a.dataset.section]
+ if(target.matches('summary'))target.parentElement.open=true
+ target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+})
 Escena.onpick=k=>location.hash=k
 Escena.onhover=k=>{if($('.portada')&&scrollY>innerHeight*.5)choose(k)}
 main.addEventListener('pointerover',e=>{const f=e.target.closest('.fila');if(f&&e.pointerType==='mouse')choose(f.dataset.topic)})
@@ -78,6 +103,8 @@ function render(){
  })
  stageUp(topics.includes(rootOf(k))?rootOf(k):'inici')
  scrollTo(0,0)
+ const here=$('aside ul [aria-current]'),side=$('aside')
+ if(here)side.scrollTop=Math.max(0,here.offsetTop-side.clientHeight/2)
  if(k==='apunts')$('#apunts').scrollIntoView()
  if($('.portada'))follow()
 }
